@@ -1,7 +1,7 @@
 ﻿using Nanoray.PluginManager;
 using Nickel;
 
-namespace BaseMod;
+namespace JyGein.May;
 
 internal interface IRegisterable
 {

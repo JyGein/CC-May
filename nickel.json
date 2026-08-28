@@ -1,10 +1,10 @@
 {
-  "UniqueName": "YourNameHere.BaseMod",
-  "Version": "0.0.0",
-  "Author": "rft50/JyGein",
-  "Description": "A gutted demo mod.",
-  "RequiredApiVersion": "1.5.7",
-  "EntryPointAssembly": "BaseMod.dll",
+  "UniqueName": "JyGein.May",
+  "Version": "{{ModVersion}}",
+  "Author": "JyGein",
+  "Description": "It's after all.",
+  "RequiredApiVersion": "2.0.0",
+  "EntryPointAssembly": "May.dll",
   "LoadPhase": "AfterDbInit",
   "Dependencies": [
     {

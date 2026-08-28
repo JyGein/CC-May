@@ -1,12 +1,18 @@
 ﻿{
-    "character": {
-    },
-    "status": {
-    },
-    "action": {
-    },
-    "card": {
-    },
-    "artifact": {
-    }
+  "character": {
+    "name": "May",
+    "description": "<c=EFC5E5>May</c>\nYour ship's prophet(?). Specializes in cards with multiple uses and shards using her crystal ball."
+  },
+  "status": {
+
+  },
+  "action": {
+
+  },
+  "card": {
+
+  },
+  "artifact": {
+
+  }
 }
