@@ -50,11 +50,15 @@ internal class ModEntry : SimpleMod
     internal ISpriteEntry CommonCardBorder { get; }
     internal ISpriteEntry UncommonCardBorder { get; }
     internal ISpriteEntry RareCardBorder { get; }
+    internal ISpriteEntry MayPanel { get; }
+    internal IReadOnlyList<ISpriteEntry> MayNeutral { get; }
+    internal IReadOnlyList<ISpriteEntry> MayGameover { get; }
+    internal ISpriteEntry MayMini { get; }
     public ModEntry(IPluginPackage<IModManifest> package, IModHelper helper, ILogger logger) : base(package, helper, logger)
     {
         Instance = this;
         Harmony = new Harmony("JyGein.May");
-        
+
         //You're probably gonna use kokoro
         KokoroApi = helper.ModRegistry.GetApi<IKokoroApi>("Shockah.Kokoro")!.V2;
 
@@ -70,22 +74,89 @@ internal class ModEntry : SimpleMod
             AccessTools.DeclaredMethod(type, nameof(IRegisterable.Register))?.Invoke(null, [package, helper]);
 
         DefaultCardBackground = RegisterSprite(package, "Assets/Card/Background/default_character_cardbackground.png");
+        MayPanel = RegisterSprite(package, "Assets/Card/Char_Panel/may.png");
         CommonCardBorder = RegisterSprite(package, "Assets/Card/Border/MayCommon.png");
         UncommonCardBorder = RegisterSprite(package, "Assets/Card/Border/MayUncommon.png");
         RareCardBorder = RegisterSprite(package, "Assets/Card/Border/MayRare.png");
+        MayNeutral = [.. Enumerable.Range(0, 4).Select(i => RegisterSprite(package, $"Assets/Animation/May/may_neutral_{i}.png"))];
+        MayGameover = [.. Enumerable.Range(0, 9).Select(i => RegisterSprite(package, $"Assets/Animation/May/may_gameover_{i}.png"))];
+        MayMini = RegisterSprite(package, "Assets/Animation/May/may_mini.png");
 
-        MayDeck = helper.Content.Decks.RegisterDeck("EquilynxDeck", new DeckConfiguration()
+        MayDeck = helper.Content.Decks.RegisterDeck("MayDeck", new DeckConfiguration()
         {
             Definition = new DeckDef()
             {
                 color = new Color("EFC5E5")
             },
             DefaultCardArt = DefaultCardBackground.Sprite,
-            BorderSprite = DefaultCardBackground.Sprite,
+            BorderSprite = CommonCardBorder.Sprite,
 
             Name = AnyLocalizations.Bind(["character", "name"]).Localize,
 
             CardFrameOverride = (cardFrameOverrideArgs) => cardFrameOverrideArgs.Card.GetMeta().rarity switch { Rarity.rare => RareCardBorder.Sprite, Rarity.uncommon => UncommonCardBorder.Sprite, _ => CommonCardBorder.Sprite }
+        });
+
+        helper.Content.Characters.V2.RegisterCharacterAnimation(new CharacterAnimationConfigurationV2()
+        {
+            CharacterType = MayDeck.UniqueName,
+
+            LoopTag = "neutral",
+
+            Frames = [.. MayNeutral.Select(ISE => ISE.Sprite)]
+        });
+        helper.Content.Characters.V2.RegisterCharacterAnimation(new CharacterAnimationConfigurationV2()
+        {
+            CharacterType = MayDeck.UniqueName,
+
+            LoopTag = "squint",
+
+            Frames = [.. MayNeutral.Select(ISE => ISE.Sprite)] //intential (could do a subtle difference, but she's usually unfazed)
+        });
+        helper.Content.Characters.V2.RegisterCharacterAnimation(new CharacterAnimationConfigurationV2()
+        {
+            CharacterType = MayDeck.UniqueName,
+
+            LoopTag = "gameover",
+
+            Frames = [.. MayGameover.Select(ISE => ISE.Sprite)]
+        });
+        helper.Content.Characters.V2.RegisterCharacterAnimation(new CharacterAnimationConfigurationV2()
+        {
+            CharacterType = MayDeck.UniqueName,
+
+            LoopTag = "mini",
+
+            Frames = [MayMini.Sprite]
+        });
+
+        helper.Content.Characters.V2.RegisterPlayableCharacter("May", new PlayableCharacterConfigurationV2()
+        {
+            Deck = MayDeck.Deck,
+
+            Starters = new()
+            {
+                cards = [
+                    //new EquilynxEarthStoneCard(),
+                    //new EquilynxNexusBlastCard()
+                ]
+            },
+
+            //SoloStarters = new()
+            //{
+            //    cards = [
+            //        new EquilynxEarthStoneCard(),
+            //        new EquilynxNexusBlastCard(),
+            //        new EquilynxFlowerStoneCard(),
+            //        new EquilynxNexusShotCard(),
+            //        new DodgeColorless(),
+            //        new DroneshiftColorless()
+            //    ]
+            //},
+
+            Description = AnyLocalizations.Bind(["character", "description"]).Localize,
+
+            BorderSprite = MayPanel.Sprite,
+            //ExeCardType = typeof(EquilynxExeCard)
         });
     }
     
