@@ -1,5 +1,7 @@
-﻿using JyGein.May.External;
-using HarmonyLib;
+﻿using HarmonyLib;
+using JyGein.May.Actions;
+using JyGein.May.External;
+using JyGein.May.Statuses;
 using Microsoft.Extensions.Logging;
 using Nanoray.PluginManager;
 using Nickel;
@@ -52,9 +54,20 @@ internal class ModEntry : SimpleMod
         BaseCommonArtifacts
             .Concat(BaseBossArtifacts);
 
+    private static readonly List<Type> CardActions = [
+        typeof(ANeverMoved)
+    ];
+
+    private static readonly List<Type> Statuses = [
+        typeof(ToBeReturnedManager)
+    ];
+
+
     private static readonly IEnumerable<Type> AllRegisterableTypes =
         BaseCardTypes
-            .Concat(BaseArtifactTypes);
+            .Concat(BaseArtifactTypes)
+            .Concat(CardActions)
+            .Concat(Statuses);
 
     //deck entry
     internal IDeckEntry MayDeck { get; }
@@ -90,10 +103,10 @@ internal class ModEntry : SimpleMod
             AccessTools.DeclaredMethod(type, nameof(IRegisterable.Register))?.Invoke(null, [package, helper]);
 
         DefaultCardBackground = RegisterSprite(package, "Assets/Card/Background/default_character_cardbackground.png");
-        MayPanel = RegisterSprite(package, "Assets/Card/Char_Panel/may.png");
-        CommonCardBorder = RegisterSprite(package, "Assets/Card/Border/MayCommon.png");
-        UncommonCardBorder = RegisterSprite(package, "Assets/Card/Border/MayUncommon.png");
-        RareCardBorder = RegisterSprite(package, "Assets/Card/Border/MayRare.png");
+        MayPanel = RegisterSprite(package, "Assets/Char_Panel/may.png");
+        CommonCardBorder = RegisterSprite(package, "Assets/Card/Border/may_common.png");
+        UncommonCardBorder = RegisterSprite(package, "Assets/Card/Border/may_uncommon.png");
+        RareCardBorder = RegisterSprite(package, "Assets/Card/Border/may_rare.png");
         MayNeutral = [.. Enumerable.Range(0, 4).Select(i => RegisterSprite(package, $"Assets/Animation/May/may_neutral_{i}.png"))];
         MayGameover = [.. Enumerable.Range(0, 9).Select(i => RegisterSprite(package, $"Assets/Animation/May/may_gameover_{i}.png"))];
         MayMini = RegisterSprite(package, "Assets/Animation/May/may_mini.png");
