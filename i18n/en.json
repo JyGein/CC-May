@@ -7,7 +7,14 @@
 
   },
   "action": {
-
+    "neverMoved": {
+      "name": "Never Moved",
+      "desc": {
+        "left": "Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>LEFT</c>. At the end of your turn, Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>RIGHT</c>.",
+        "zero": "Instantly move <c=boldPink>{0}</c> spaces. At the end of your turn, Instantly move <c=boldPink>{0}</c> spaces.",
+        "right": "Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>RIGHT</c>. At the end of your turn, Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>LEFT</c>."
+      }
+    }
   },
   "card": {
 

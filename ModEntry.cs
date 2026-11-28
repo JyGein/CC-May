@@ -13,12 +13,23 @@ namespace JyGein.May;
 
 internal class ModEntry : SimpleMod
 {
+    //self
     internal static ModEntry Instance { get; private set; } = null!;
+    
+    //harmony
     internal Harmony Harmony;
+
+    //external apis
     internal IKokoroApi.IV2 KokoroApi;
+    internal IBjornApi BjornApi;
+    internal EddieSudoApi EddieSudoApi;
+    internal IEquilynxApi EquilynxApi;
+
+    //localization
     internal ILocalizationProvider<IReadOnlyList<string>> AnyLocalizations { get; }
     internal ILocaleBoundNonNullLocalizationProvider<IReadOnlyList<string>> Localizations { get; }
 
+    //registerables
     private static readonly List<Type> BaseCommonCardTypes = [
     ];
     private static readonly List<Type> BaseUncommonCardTypes = [
@@ -45,7 +56,10 @@ internal class ModEntry : SimpleMod
         BaseCardTypes
             .Concat(BaseArtifactTypes);
 
+    //deck entry
     internal IDeckEntry MayDeck { get; }
+
+    //sprite entries
     internal ISpriteEntry DefaultCardBackground { get; }
     internal ISpriteEntry CommonCardBorder { get; }
     internal ISpriteEntry UncommonCardBorder { get; }
@@ -54,6 +68,8 @@ internal class ModEntry : SimpleMod
     internal IReadOnlyList<ISpriteEntry> MayNeutral { get; }
     internal IReadOnlyList<ISpriteEntry> MayGameover { get; }
     internal ISpriteEntry MayMini { get; }
+
+    //constructor
     public ModEntry(IPluginPackage<IModManifest> package, IModHelper helper, ILogger logger) : base(package, helper, logger)
     {
         Instance = this;
@@ -158,6 +174,10 @@ internal class ModEntry : SimpleMod
             BorderSprite = MayPanel.Sprite,
             //ExeCardType = typeof(EquilynxExeCard)
         });
+
+        BjornApi = helper.ModRegistry.GetApi<IBjornApi>("Shockah.Bjorn", new(1, 1, 2))!;
+        EddieSudoApi = new(helper.ModRegistry.GetApi<IEddieApi>("TheJazMaster.Eddie", new(2, 1, 2))!);
+        EquilynxApi = helper.ModRegistry.GetApi<IEquilynxApi>("JyGein.Elestrals", new(1, 0, 0))!;
     }
     
     public static ISpriteEntry RegisterSprite(IPluginPackage<IModManifest> package, string dir)
