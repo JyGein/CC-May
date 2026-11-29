@@ -1,6 +1,9 @@
 ﻿using HarmonyLib;
 using JyGein.May.Actions;
+using JyGein.May.Cards;
 using JyGein.May.External;
+using JyGein.May.Features;
+using JyGein.May.Midrow;
 using JyGein.May.Statuses;
 using Microsoft.Extensions.Logging;
 using Nanoray.PluginManager;
@@ -33,12 +36,16 @@ internal class ModEntry : SimpleMod
 
     //registerables
     private static readonly List<Type> BaseCommonCardTypes = [
+        typeof(PieceofPraise),
+        typeof(ReflectionofAnger),
+        typeof(CloakofStone)
     ];
     private static readonly List<Type> BaseUncommonCardTypes = [
     ];
     private static readonly List<Type> BaseRareCardTypes = [
     ];
     private static readonly List<Type> BaseSpecialCardTypes = [
+        typeof(CrystalBall)
     ];
     private static readonly IEnumerable<Type> BaseCardTypes =
         BaseCommonCardTypes
@@ -54,20 +61,34 @@ internal class ModEntry : SimpleMod
         BaseCommonArtifacts
             .Concat(BaseBossArtifacts);
 
-    private static readonly List<Type> CardActions = [
-        typeof(ANeverMoved)
+    private static readonly List<Type> BaseCardActionTypes = [
+        typeof(ANeverMoved),
+        typeof(ADiscardSelf)
     ];
 
-    private static readonly List<Type> Statuses = [
+    private static readonly List<Type> BaseStatusManagerTypes = [
         typeof(ToBeReturnedManager)
     ];
 
+    private static readonly List<Type> BaseCardTraitManagerTypes = [
+        typeof(OptionalManager),
+        typeof(ReversibleManager),
+        typeof(SemiDualManager)
+    ];
+
+    private static readonly List<Type> BaseMidrowTypes = [
+        typeof(PaintedBoulder),
+        typeof(CrystalTear),
+        typeof(PinkCrystalTear)
+    ];
 
     private static readonly IEnumerable<Type> AllRegisterableTypes =
-        BaseCardTypes
+        BaseCardTraitManagerTypes
             .Concat(BaseArtifactTypes)
-            .Concat(CardActions)
-            .Concat(Statuses);
+            .Concat(BaseCardActionTypes)
+            .Concat(BaseStatusManagerTypes)
+            .Concat(BaseCardTypes)
+            .Concat(BaseMidrowTypes);
 
     //deck entry
     internal IDeckEntry MayDeck { get; }
@@ -99,9 +120,6 @@ internal class ModEntry : SimpleMod
             new CurrentLocaleOrEnglishLocalizationProvider<IReadOnlyList<string>>(AnyLocalizations)
         );
 
-        foreach (var type in AllRegisterableTypes)
-            AccessTools.DeclaredMethod(type, nameof(IRegisterable.Register))?.Invoke(null, [package, helper]);
-
         DefaultCardBackground = RegisterSprite(package, "Assets/Card/Background/default_character_cardbackground.png");
         MayPanel = RegisterSprite(package, "Assets/Char_Panel/may.png");
         CommonCardBorder = RegisterSprite(package, "Assets/Card/Border/may_common.png");
@@ -124,6 +142,9 @@ internal class ModEntry : SimpleMod
 
             CardFrameOverride = (cardFrameOverrideArgs) => cardFrameOverrideArgs.Card.GetMeta().rarity switch { Rarity.rare => RareCardBorder.Sprite, Rarity.uncommon => UncommonCardBorder.Sprite, _ => CommonCardBorder.Sprite }
         });
+
+        foreach (var type in AllRegisterableTypes)
+            AccessTools.DeclaredMethod(type, nameof(IRegisterable.Register))?.Invoke(null, [package, helper]);
 
         helper.Content.Characters.V2.RegisterCharacterAnimation(new CharacterAnimationConfigurationV2()
         {
@@ -165,8 +186,9 @@ internal class ModEntry : SimpleMod
             Starters = new()
             {
                 cards = [
-                    //new EquilynxEarthStoneCard(),
-                    //new EquilynxNexusBlastCard()
+                    new CrystalBall(),
+                    new PieceofPraise(),
+                    new ReflectionofAnger()
                 ]
             },
 

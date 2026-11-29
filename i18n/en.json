@@ -20,10 +20,28 @@
         "zero": "Instantly move <c=boldPink>{0}</c> spaces. At the end of your turn, Instantly move <c=boldPink>{0}</c> spaces.",
         "right": "Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>RIGHT</c>. At the end of your turn, Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>LEFT</c>."
       }
+    },
+    "discardSelf": {
+      "name": "Discard Self",
+      "desc": "Sends itself to the Discard."
     }
   },
   "card": {
-
+    "crystalBall": {
+      "name": "Crystal Ball"
+    },
+    "pieceofPraise": {
+      "name": "Piece of Praise"
+    },
+    "reflectionofAnger": {
+      "name": "Reflection of Anger"
+    },
+    "belief": {
+      "name": "Belief"
+    },
+    "cloakofStone": {
+      "name": "Cloak of Stone"
+    }
   },
   "artifact": {
 
@@ -32,6 +50,61 @@
     "paintedBoulder": {
       "name": "Painted Boulder",
       "desc": "When destroyed you get 1 <c=status>REDRAW</c>."
+    },
+    "crystalTear": {
+      "name": "Crystal Tear",
+      "desc": {
+        "player": "When destroyed you get 1 <c=status>SHIELD</c>.",
+        "enemy": "When destroyed they get 1 <c=status>SHIELD</c>."
+      }
+    },
+    "pinkCrystalTear": {
+      "name": "Pink Crystal Tear",
+      "desc": {
+        "player": "When destroyed you get 1 <c=status>TEMP SHIELD</c>.",
+        "enemy": "When destroyed they get 1 <c=status>TEMP SHIELD</c>."
+      }
+    }
+  },
+  "cardTrait": {
+    "optional": {
+      "name": "Optional",
+      "description": {
+        "m&k": [
+          "This card has an optional set of actions.",
+          "In combat, <c=keyword>right click or ctrl-click</c> this card to toggle it off or on."
+        ],
+        "controller": [
+          "This card has an optional set of actions.",
+          "In combat, press {{Button}} on this card to toggle it off or on."
+        ]
+      }
+    },
+    "reversible": {
+      "name": "Reversible",
+      "description": {
+        "m&k": [
+          "This card's action order can be reversed.",
+          "In combat, <c=keyword>right click or ctrl-click</c> this card to reverse it's action order."
+        ],
+        "controller": [
+          "This card's action order can be reversed.",
+          "In combat, press {{Button}} on this card to reverse it's action order."
+        ]
+      }
+    },
+    "semiDual": {
+      "name": "Semi-Dual",
+      "description": {
+        "m&k": [
+          "This card has three sets of actions. One will always happen and the other two are mutually exlusive.",
+          "In combat, <c=keyword>right click or ctrl-click</c> this card to switch between them."
+        ],
+        "controller": [
+          "This card has three sets of actions. One will always happen and the other two are mutually exlusive.",
+          "In combat, press {{Button}} on this card to switch between them."
+        ]
+      }
     }
   }
 }
