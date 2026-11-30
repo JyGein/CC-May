@@ -41,6 +41,9 @@
     },
     "cloakofStone": {
       "name": "Cloak of Stone"
+    },
+    "breath": {
+      "name": "Breath"
     }
   },
   "artifact": {
@@ -102,6 +105,19 @@
         ],
         "controller": [
           "This card has three sets of actions. One will always happen and the other two are mutually exlusive.",
+          "In combat, press {{Button}} on this card to switch between them."
+        ]
+      }
+    },
+    "triad": {
+      "name": "Triad Card",
+      "description": {
+        "m&k": [
+          "This card has three separate sets of actions.",
+          "In combat, <c=keyword>right click or ctrl-click</c> this card to switch between them."
+        ],
+        "controller": [
+          "This card has three separate sets of actions.",
           "In combat, press {{Button}} on this card to switch between them."
         ]
       }

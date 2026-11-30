@@ -109,7 +109,7 @@ internal class SemiDualManager : IRegisterable
 
                 return new GlossaryTooltip("cardtrait.semiDual")
                 {
-                    Icon = SemiDualTopIcon.Sprite,
+                    Icon = (__instance.flipped ? SemiDualBottomIcon : SemiDualTopIcon).Sprite,
                     TitleColor = Colors.cardtrait,
                     Title = ModEntry.Instance.Localizations.Localize(["cardTrait", "semiDual", "name"]),
                     Description = ModEntry.Instance.Localizations.Localize([

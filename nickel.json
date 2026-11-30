@@ -12,6 +12,11 @@
       "Version": "1.12.1"
     },
     {
+      "UniqueName": "TheJazMaster.MoreDifficulties",
+      "Version": "1.4.4",
+      "IsRequired": false
+    },
+    {
       "UniqueName": "TheJazMaster.Eddie",
       "Version": "2.1.2"
     },

@@ -8,6 +8,7 @@ using JyGein.May.Statuses;
 using Microsoft.Extensions.Logging;
 using Nanoray.PluginManager;
 using Nickel;
+using Nickel.Common;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -29,6 +30,7 @@ internal class ModEntry : SimpleMod
     internal IBjornApi BjornApi;
     internal EddieSudoApi EddieSudoApi;
     internal IEquilynxApi EquilynxApi;
+    internal IMoreDifficultiesApi? MoreDifficultiesApi;
 
     //localization
     internal ILocalizationProvider<IReadOnlyList<string>> AnyLocalizations { get; }
@@ -38,7 +40,9 @@ internal class ModEntry : SimpleMod
     private static readonly List<Type> BaseCommonCardTypes = [
         typeof(PieceofPraise),
         typeof(ReflectionofAnger),
-        typeof(CloakofStone)
+        typeof(Belief),
+        typeof(CloakofStone),
+        typeof(Breath)
     ];
     private static readonly List<Type> BaseUncommonCardTypes = [
     ];
@@ -73,7 +77,8 @@ internal class ModEntry : SimpleMod
     private static readonly List<Type> BaseCardTraitManagerTypes = [
         typeof(OptionalManager),
         typeof(ReversibleManager),
-        typeof(SemiDualManager)
+        typeof(SemiDualManager),
+        typeof(TriadManager)
     ];
 
     private static readonly List<Type> BaseMidrowTypes = [
@@ -209,6 +214,19 @@ internal class ModEntry : SimpleMod
             BorderSprite = MayPanel.Sprite,
             //ExeCardType = typeof(EquilynxExeCard)
         });
+
+        MoreDifficultiesApi = helper.ModRegistry.GetApi<IMoreDifficultiesApi>("TheJazMaster.MoreDifficulties", new SemanticVersion(1, 4, 4));
+        MoreDifficultiesApi?.RegisterAltStarters(
+            deck: MayDeck.Deck,
+            starterDeck: new StarterDeck
+            {
+                cards = [
+                    new CrystalBall(),
+                    new Belief(),
+                    new CloakofStone()
+                ]
+            }
+        );
 
         BjornApi = helper.ModRegistry.GetApi<IBjornApi>("Shockah.Bjorn", new(1, 1, 2))!;
         EddieSudoApi = new(helper.ModRegistry.GetApi<IEddieApi>("TheJazMaster.Eddie", new(2, 1, 2))!);
