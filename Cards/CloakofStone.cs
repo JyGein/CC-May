@@ -60,12 +60,10 @@ internal class CloakofStone : Card, IRegisterable
                 new AAttack {
                     damage = 1
                 },
-                new ADummyAction(),
                 new ASpawn {
                     thing = new Geode(),
                     disabled = flipped
                 },
-                new ADummyAction(),
                 new ASpawn {
                     thing = new AttackDrone { targetPlayer = false },
                     shardcost = 1,

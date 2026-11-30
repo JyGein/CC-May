@@ -1,5 +1,7 @@
 ﻿using HarmonyLib;
+using JyGein.May.External;
 using Microsoft.Extensions.Logging;
+using Microsoft.Xna.Framework;
 using Nanoray.PluginManager;
 using Nanoray.Shrike;
 using Nanoray.Shrike.Harmony;
@@ -11,6 +13,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
+using static JyGein.May.External.IKokoroApi.IV2.ICardRenderingApi.IHook;
 
 namespace JyGein.May.Features;
 
@@ -43,6 +46,8 @@ internal class SemiDualManager : IRegisterable
             original: AccessTools.DeclaredMethod(typeof(Card), nameof(Card.GetAllTooltips)),
             postfix: new HarmonyMethod(MethodBase.GetCurrentMethod()!.DeclaringType!, nameof(Card_GetAllTooltips_Postfix))
         );
+
+        ModEntry.Instance.KokoroApi.CardRendering.RegisterHook(new SemiDualCardRenderingHook());
     }
 
     private static IEnumerable<CodeInstruction> Card_Render_Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase originalMethod)
@@ -120,5 +125,19 @@ internal class SemiDualManager : IRegisterable
                     ], new { Button = buttonText })
                 };
             });
+    }
+}
+
+internal class SemiDualCardRenderingHook : IKokoroApi.IV2.ICardRenderingApi.IHook
+{
+    public Matrix ModifyNonTextCardRenderMatrix(IModifyNonTextCardRenderMatrixArgs args)
+    {
+        if (SemiDualManager.CardIsSemiDual(args.Card)) return Matrix.CreateScale(1.5f);
+        return Matrix.Identity;
+    }
+    public Matrix ModifyCardActionRenderMatrix(IModifyCardActionRenderMatrixArgs args)
+    {
+        if (SemiDualManager.CardIsSemiDual(args.Card)) return Matrix.CreateScale(1f / 1.5f);
+        return Matrix.Identity;
     }
 }

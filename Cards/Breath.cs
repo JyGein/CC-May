@@ -50,12 +50,10 @@ internal class Breath : Card, IRegisterable
                 shardcost = 1,
                 disabled = upgrade == Upgrade.A ? flipped : TriadManager.GetFlipIndex(this) % 3 != 0
             },
-            new ADummyAction(),
             new ADrawCard {
                 count = upgrade == Upgrade.B ? 2 : 1,
                 disabled = upgrade == Upgrade.A ? !flipped : TriadManager.GetFlipIndex(this) % 3 != 1
             },
-            new ADummyAction(),
             new AStatus {
                 status = Status.shard,
                 statusAmount = upgrade == Upgrade.B ? 2 : 1,

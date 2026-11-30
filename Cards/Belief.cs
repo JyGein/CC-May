@@ -49,14 +49,12 @@ internal class Belief : Card, IRegisterable
                     targetPlayer = false,
                     disabled = TriadManager.GetFlipIndex(this) % 3 != 0
                 },
-                new ADummyAction(),
                 new AStatus {
                     status = Status.shield,
                     statusAmount = 2,
                     targetPlayer = true,
                     disabled = TriadManager.GetFlipIndex(this) % 3 != 1
                 },
-                new ADummyAction(),
                 new AStatus {
                     status = Status.evade,
                     statusAmount = 1,
@@ -71,14 +69,12 @@ internal class Belief : Card, IRegisterable
                     targetPlayer = true,
                     disabled = TriadManager.GetFlipIndex(this) % 3 != 0
                 },
-                new ADummyAction(),
                 new AStatus {
                     status = Status.tempShield,
                     statusAmount = upgrade == Upgrade.A ? 3 : 2,
                     targetPlayer = true,
                     disabled = TriadManager.GetFlipIndex(this) % 3 != 1
                 },
-                new ADummyAction(),
                 new AStatus {
                     status = Status.droneShift,
                     statusAmount = upgrade == Upgrade.A ? 2 : 1,

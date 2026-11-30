@@ -1,5 +1,7 @@
 ﻿using HarmonyLib;
+using JyGein.May.External;
 using Microsoft.Extensions.Logging;
+using Microsoft.Xna.Framework;
 using Nanoray.PluginManager;
 using Nanoray.Shrike;
 using Nanoray.Shrike.Harmony;
@@ -11,6 +13,7 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
+using static JyGein.May.External.IKokoroApi.IV2.ICardRenderingApi.IHook;
 
 namespace JyGein.May.Features;
 
@@ -51,6 +54,8 @@ internal class TriadManager : IRegisterable
             original: AccessTools.DeclaredMethod(typeof(Card), nameof(Card.GetDataWithOverrides)),
             prefix: new HarmonyMethod(MethodBase.GetCurrentMethod()!.DeclaringType!, nameof(Card_GetDataWithOverrides_Prefix))
         );
+
+        ModEntry.Instance.KokoroApi.CardRendering.RegisterHook(new TriadCardRenderingHook());
     }
 
     private static IEnumerable<CodeInstruction> Card_Render_Transpiler(IEnumerable<CodeInstruction> instructions, MethodBase originalMethod)
@@ -148,5 +153,19 @@ internal class TriadManager : IRegisterable
 
         SetFlipIndex(card, (GetFlipIndex(card) + 1) % 3);
         SetKnownFlipped(card, card.flipped);
+    }
+}
+
+internal class TriadCardRenderingHook : IKokoroApi.IV2.ICardRenderingApi.IHook
+{
+    public Matrix ModifyNonTextCardRenderMatrix(IModifyNonTextCardRenderMatrixArgs args)
+    {
+        if (TriadManager.CardIsTriad(args.Card)) return Matrix.CreateScale(1.5f);
+        return Matrix.Identity;
+    }
+    public Matrix ModifyCardActionRenderMatrix(IModifyCardActionRenderMatrixArgs args)
+    {
+        if (TriadManager.CardIsTriad(args.Card)) return Matrix.CreateScale(1f / 1.5f);
+        return Matrix.Identity;
     }
 }
