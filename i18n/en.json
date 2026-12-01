@@ -10,6 +10,10 @@
         "left": "At the end of your turn, Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>LEFT</c>.",
         "right": "At the end of your turn, Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>RIGHT</c>."
       }
+    },
+    "constantGround": {
+      "name": "Constant Ground",
+      "desc": "At the end of the turn get {0} <c=status>TEMP SHIELD</c>."
     }
   },
   "action": {
@@ -44,6 +48,9 @@
     },
     "breath": {
       "name": "Breath"
+    },
+    "constantGround": {
+      "name": "Constant Ground"
     }
   },
   "artifact": {

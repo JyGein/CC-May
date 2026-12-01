@@ -42,7 +42,8 @@ internal class ModEntry : SimpleMod
         typeof(ReflectionofAnger),
         typeof(Belief),
         typeof(CloakofStone),
-        typeof(Breath)
+        typeof(Breath),
+        typeof(ConstantGround)
     ];
     private static readonly List<Type> BaseUncommonCardTypes = [
     ];
@@ -71,7 +72,8 @@ internal class ModEntry : SimpleMod
     ];
 
     private static readonly List<Type> BaseStatusManagerTypes = [
-        typeof(ToBeReturnedManager)
+        typeof(ToBeReturnedManager),
+        typeof(ConstantGroundManager)
     ];
 
     private static readonly List<Type> BaseCardTraitManagerTypes = [

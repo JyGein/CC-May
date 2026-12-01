@@ -49,9 +49,9 @@ internal class ToBeReturnedManager : IRegisterable, IKokoroApi.IV2.IStatusLogicA
         Kokoro.StatusLogic.RegisterHook(Instance);
     }
 
-    public void HandleStatusTurnAutoStep(IHandleStatusTurnAutoStepArgs args)
+    public bool HandleStatusTurnAutoStep(IHandleStatusTurnAutoStepArgs args)
     {
-        if (args.Ship.Get(Status.timeStop) > 0) return;
+        if (args.Ship.Get(Status.timeStop) > 0 || args.Timing != IKokoroApi.IV2.IStatusLogicApi.StatusTurnTriggerTiming.TurnEnd) return false;
 
         if (args.Status == ToBeReturnedLeft.Status && args.Amount > 0)
         {
@@ -59,9 +59,11 @@ internal class ToBeReturnedManager : IRegisterable, IKokoroApi.IV2.IStatusLogicA
             {
                 dir = -args.Amount,
                 isTeleport = true,
-                targetPlayer = args.Ship == args.State.ship
+                targetPlayer = args.Ship == args.State.ship,
+                statusPulse = ToBeReturnedLeft.Status
             });
             args.Amount = 0;
+            return true;
         }
         else if (args.Status == ToBeReturnedRight.Status && args.Amount > 0)
         {
@@ -69,9 +71,12 @@ internal class ToBeReturnedManager : IRegisterable, IKokoroApi.IV2.IStatusLogicA
             {
                 dir = args.Amount,
                 isTeleport = true,
-                targetPlayer = args.Ship == args.State.ship
+                targetPlayer = args.Ship == args.State.ship,
+                statusPulse = ToBeReturnedRight.Status
             });
             args.Amount = 0;
+            return true;
         }
+        return false;
     }
 }

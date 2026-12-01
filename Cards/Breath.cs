@@ -47,7 +47,7 @@ internal class Breath : Card, IRegisterable
         => [
             new AEnergy {
                 changeAmount = upgrade == Upgrade.B ? 2 : 1,
-                shardcost = 1,
+                shardcost = 2,
                 disabled = upgrade == Upgrade.A ? flipped : TriadManager.GetFlipIndex(this) % 3 != 0
             },
             new ADrawCard {

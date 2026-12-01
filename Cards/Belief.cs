@@ -44,7 +44,7 @@ internal class Belief : Card, IRegisterable
         {
             Upgrade.B => [
                 new AAttack {
-                    damage = GetDmg(s, 1),
+                    damage = GetDmg(s, 0),
                     stunEnemy = true,
                     targetPlayer = false,
                     disabled = TriadManager.GetFlipIndex(this) % 3 != 0
