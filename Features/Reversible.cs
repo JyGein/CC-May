@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -112,5 +113,14 @@ internal class ReversibleManager : IRegisterable
                     ], new { Button = buttonText })
                 };
             });
+    }
+}
+
+internal static class ReversibleExtensions
+{
+    public static List<CardAction> MaybeReverse(this List<CardAction> list, Card card)
+    {
+        if (card.flipped) return [.. list.Reverse<CardAction>()];
+        return list;
     }
 }

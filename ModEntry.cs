@@ -27,7 +27,7 @@ internal class ModEntry : SimpleMod
 
     //external apis
     internal IKokoroApi.IV2 KokoroApi;
-    internal IBjornApi BjornApi;
+    internal BjornSudoApi BjornApi;
     internal EddieSudoApi EddieSudoApi;
     internal IEquilynxApi EquilynxApi;
     internal IMoreDifficultiesApi? MoreDifficultiesApi;
@@ -43,7 +43,11 @@ internal class ModEntry : SimpleMod
         typeof(Belief),
         typeof(CloakofStone),
         typeof(Breath),
-        typeof(ConstantGround)
+        typeof(ConstantGround),
+        typeof(Someday),
+        typeof(Aspirations),
+        typeof(PermissiontoFail),
+        typeof(Comfort)
     ];
     private static readonly List<Type> BaseUncommonCardTypes = [
     ];
@@ -230,7 +234,7 @@ internal class ModEntry : SimpleMod
             }
         );
 
-        BjornApi = helper.ModRegistry.GetApi<IBjornApi>("Shockah.Bjorn", new(1, 1, 2))!;
+        BjornApi = new(helper.ModRegistry.GetApi<IBjornApi>("Shockah.Bjorn", new(1, 1, 2))!);
         EddieSudoApi = new(helper.ModRegistry.GetApi<IEddieApi>("TheJazMaster.Eddie", new(2, 1, 2))!);
         EquilynxApi = helper.ModRegistry.GetApi<IEquilynxApi>("JyGein.Elestrals", new(1, 0, 0))!;
     }

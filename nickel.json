@@ -27,6 +27,10 @@
     {
       "UniqueName": "Shockah.Bjorn",
       "Version": "1.1.2"
+    },
+    {
+      "UniqueName": "Shockah.Destiny",
+      "Version": "1.2.6"
     }
   ]
 }

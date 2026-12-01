@@ -28,6 +28,9 @@
     "discardSelf": {
       "name": "Discard Self",
       "desc": "Sends itself to the Discard."
+    },
+    "ChooseCardToExhaust": {
+      "desc": "Choose a card. It will be <c=cardtrait>exhausted</c>."
     }
   },
   "card": {
@@ -51,6 +54,29 @@
     },
     "constantGround": {
       "name": "Constant Ground"
+    },
+    "someday": {
+      "name": "Someday"
+    },
+    "aspirations": {
+      "name": "Aspirations"
+    },
+    "permissiontoFail": {
+      "name": "Permission to Fail"
+    },
+    "comfort": {
+      "name": "Comfort"
+    },
+    "ourBrokenNecks": {
+      "name": "Our Broken Necks"
+    },
+    "guillotine": {
+      "name": "Guillotine",
+      "desc": {
+        "none": "<c=cardtrait>Exhaust</c> a card in hand. Gain an <c=card>Our Broken Necks</c> to hand.",
+        "a": "<c=cardtrait>Exhaust</c> a card in hand. Gain an <c=card>Our Broken Necks A</c> to hand.",
+        "b": "<c=cardtrait>Exhaust</c> a card in deck or discard. Gain an <c=card>Our Broken Necks B</c> to hand."
+      }
     }
   },
   "artifact": {

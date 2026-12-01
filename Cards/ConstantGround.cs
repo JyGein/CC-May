@@ -51,7 +51,7 @@ internal class ConstantGround : Card, IRegisterable
                     targetPlayer = true
                 }
             ],
-            Upgrade.A => [.. MaybeReverse(new List<CardAction> {
+            Upgrade.A => new List<CardAction> {
                 new AEnergy {
                     changeAmount = 1,
                     shardcost = 1
@@ -72,7 +72,7 @@ internal class ConstantGround : Card, IRegisterable
                     targetPlayer = true,
                     shardcost = 1
                 }
-            })],
+            }.MaybeReverse(this),
             _ => [
                 new AStatus {
                     status = Status.tempShield,
@@ -86,10 +86,4 @@ internal class ConstantGround : Card, IRegisterable
                 }
             ]
         };
-
-    private IEnumerable<T> MaybeReverse<T>(IEnumerable<T> list)
-    {
-        if (flipped) return list.Reverse();
-        return list;
-    }
 }
