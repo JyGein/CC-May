@@ -30,6 +30,7 @@ internal class ModEntry : SimpleMod
     internal BjornSudoApi BjornApi;
     internal EddieSudoApi EddieSudoApi;
     internal IEquilynxApi EquilynxApi;
+    internal IDestinyApi DestinyApi;
     internal IMoreDifficultiesApi? MoreDifficultiesApi;
 
     //localization
@@ -47,14 +48,21 @@ internal class ModEntry : SimpleMod
         typeof(Someday),
         typeof(Aspirations),
         typeof(PermissiontoFail),
-        typeof(Comfort)
+        typeof(Comfort),
+        typeof(Guillotine),
+        typeof(ChasingDreams)
     ];
     private static readonly List<Type> BaseUncommonCardTypes = [
+        typeof(Determination),
+        typeof(DeepBreath),
+        typeof(BendingLight),
+        typeof(LiquidMinutes)
     ];
     private static readonly List<Type> BaseRareCardTypes = [
     ];
     private static readonly List<Type> BaseSpecialCardTypes = [
-        typeof(CrystalBall)
+        typeof(CrystalBall),
+        typeof(OurBrokenNecks)
     ];
     private static readonly IEnumerable<Type> BaseCardTypes =
         BaseCommonCardTypes
@@ -72,7 +80,8 @@ internal class ModEntry : SimpleMod
 
     private static readonly List<Type> BaseCardActionTypes = [
         typeof(ANeverMoved),
-        typeof(ADiscardSelf)
+        typeof(ADiscardSelf),
+        typeof(AAddCardUpgraded)
     ];
 
     private static readonly List<Type> BaseStatusManagerTypes = [
@@ -84,7 +93,8 @@ internal class ModEntry : SimpleMod
         typeof(OptionalManager),
         typeof(ReversibleManager),
         typeof(SemiDualManager),
-        typeof(TriadManager)
+        typeof(TriadManager),
+        typeof(KaleidoscopeManager)
     ];
 
     private static readonly List<Type> BaseMidrowTypes = [
@@ -120,8 +130,12 @@ internal class ModEntry : SimpleMod
         Instance = this;
         Harmony = new Harmony("JyGein.May");
 
-        //You're probably gonna use kokoro
+        //external apis
         KokoroApi = helper.ModRegistry.GetApi<IKokoroApi>("Shockah.Kokoro")!.V2;
+        BjornApi = new(helper.ModRegistry.GetApi<IBjornApi>("Shockah.Bjorn", new(1, 1, 2))!);
+        EddieSudoApi = new(helper.ModRegistry.GetApi<IEddieApi>("TheJazMaster.Eddie", new(2, 1, 2))!);
+        EquilynxApi = helper.ModRegistry.GetApi<IEquilynxApi>("JyGein.Elestrals", new(1, 0, 0))!;
+        DestinyApi = helper.ModRegistry.GetApi<IDestinyApi>("Shockah.Destiny", new(1, 2, 6))!;
 
         AnyLocalizations = new JsonLocalizationProvider(
             tokenExtractor: new SimpleLocalizationTokenExtractor(),
@@ -233,10 +247,6 @@ internal class ModEntry : SimpleMod
                 ]
             }
         );
-
-        BjornApi = new(helper.ModRegistry.GetApi<IBjornApi>("Shockah.Bjorn", new(1, 1, 2))!);
-        EddieSudoApi = new(helper.ModRegistry.GetApi<IEddieApi>("TheJazMaster.Eddie", new(2, 1, 2))!);
-        EquilynxApi = helper.ModRegistry.GetApi<IEquilynxApi>("JyGein.Elestrals", new(1, 0, 0))!;
     }
     
     public static ISpriteEntry RegisterSprite(IPluginPackage<IModManifest> package, string dir)

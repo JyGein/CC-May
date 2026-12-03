@@ -160,12 +160,12 @@ internal class TriadCardRenderingHook : IKokoroApi.IV2.ICardRenderingApi.IHook
 {
     public Matrix ModifyNonTextCardRenderMatrix(IModifyNonTextCardRenderMatrixArgs args)
     {
-        if (TriadManager.CardIsTriad(args.Card)) return Matrix.CreateScale(1.5f);
+        if (TriadManager.CardIsTriad(args.Card)) return Matrix.CreateScale(1.6f);
         return Matrix.Identity;
     }
     public Matrix ModifyCardActionRenderMatrix(IModifyCardActionRenderMatrixArgs args)
     {
-        if (TriadManager.CardIsTriad(args.Card)) return Matrix.CreateScale(1f / 1.5f);
+        if (TriadManager.CardIsTriad(args.Card)) return Matrix.CreateScale(1f / 1.6f);
         return Matrix.Identity;
     }
 }

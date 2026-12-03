@@ -20,16 +20,16 @@
     "neverMoved": {
       "name": "Never Moved",
       "desc": {
-        "left": "Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>LEFT</c>. At the end of your turn, Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>RIGHT</c>.",
-        "zero": "Instantly move <c=boldPink>{0}</c> spaces. At the end of your turn, Instantly move <c=boldPink>{0}</c> spaces.",
-        "right": "Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>RIGHT</c>. At the end of your turn, Instantly move <c=boldPink>{0}</c> spaces to the <c=boldPink>LEFT</c>."
+        "left": "Instantly move <c=boldPink>{{dir}}</c> spaces to the <c=boldPink>LEFT</c>. At the end of your turn, Instantly move <c=boldPink>{{dir}}</c> spaces to the <c=boldPink>RIGHT</c>.",
+        "zero": "Instantly move <c=boldPink>{{dir}}</c> spaces. At the end of your turn, Instantly move <c=boldPink>{{dir}}</c> spaces.",
+        "right": "Instantly move <c=boldPink>{{dir}}</c> spaces to the <c=boldPink>RIGHT</c>. At the end of your turn, Instantly move <c=boldPink>{{dir}}</c> spaces to the <c=boldPink>LEFT</c>."
       }
     },
     "discardSelf": {
       "name": "Discard Self",
       "desc": "Sends itself to the Discard."
     },
-    "ChooseCardToExhaust": {
+    "chooseCardToExhaust": {
       "desc": "Choose a card. It will be <c=cardtrait>exhausted</c>."
     }
   },
@@ -73,10 +73,25 @@
     "guillotine": {
       "name": "Guillotine",
       "desc": {
-        "none": "<c=cardtrait>Exhaust</c> a card in hand. Gain an <c=card>Our Broken Necks</c> to hand.",
-        "a": "<c=cardtrait>Exhaust</c> a card in hand. Gain an <c=card>Our Broken Necks A</c> to hand.",
-        "b": "<c=cardtrait>Exhaust</c> a card in deck or discard. Gain an <c=card>Our Broken Necks B</c> to hand."
+        "none": "<c=cardtrait>Exhaust</c> a card in hand. Gain an <c=card>Our Broken Necks</c>.",
+        "a": "<c=cardtrait>Exhaust</c> a card in hand. Gain an <c=card>Our Broken Necks A</c>.",
+        "b": "<c=cardtrait>Exhaust</c> a card in deck or discard. Gain an <c=card>Our Broken Necks B</c>."
       }
+    },
+    "chasingDreams": {
+      "name": "Chasing Dreams"
+    },
+    "determination": {
+      "name": "Determination"
+    },
+    "deepBreath": {
+      "name": "Deep Breath"
+    },
+    "bendingLight": {
+      "name": "Bending Light"
+    },
+    "liquidMinutes": {
+      "name": "Liquid Minutes"
     }
   },
   "artifact": {
@@ -153,6 +168,31 @@
           "This card has three separate sets of actions.",
           "In combat, press {{Button}} on this card to switch between them."
         ]
+      }
+    },
+    "kaleidoscope": {
+      "name": "Kaleidoscope",
+      "description": {
+        "withCard": {
+          "m&k": [
+            "All the values on this card can be increased up to <c=boldPink>{{Count}}</c> times before looping back down.",
+            "In combat, <c=keyword>right click or ctrl-click</c> this card to increase all the values."
+          ],
+          "controller": [
+            "All the values on this card can be increased up to <c=boldPink>{{Count}}</c> times before looping back down.",
+            "In combat, press {{Button}} on this card to increase all the values."
+          ]
+        },
+        "withoutCard": {
+          "m&k": [
+            "All the values on this card can be increased multiple times before looping back down.",
+            "In combat, <c=keyword>right click or ctrl-click</c> this card to increase all the values."
+          ],
+          "controller": [
+            "All the values on this card can be increased multiple times before looping back down.",
+            "In combat, press {{Button}} on this card to increase all the values."
+          ]
+        }
       }
     }
   }

@@ -46,14 +46,13 @@ internal class ANeverMoved : AMove, IRegisterable
         {
             totalDir += s.ship.Get(Status.hermes) * sign;
         }
-        totalDir = Math.Abs(totalDir);
 
         tooltips.Add(new GlossaryTooltip($"{ModEntry.Instance.Package.Manifest.UniqueName}::{GetType()}")
         {
             Icon = (totalDir == 0 && preferRightWhenZero) ? NeverMovedRight.Sprite : ((totalDir > 0) ? NeverMovedRight.Sprite : NeverMovedLeft.Sprite),
             TitleColor = Colors.action,
             Title = ModEntry.Instance.Localizations.Localize(["action", "neverMoved", "name"]),
-            Description = ModEntry.Instance.Localizations.Localize(["action", "neverMoved", "desc", (totalDir == 0) ? "zero" : totalDir < 0 ? "left" : "right"], totalDir)
+            Description = ModEntry.Instance.Localizations.Localize(["action", "neverMoved", "desc", (totalDir == 0 ? "zero" : (totalDir < 0 ? "left" : "right"))], new { dir = Math.Abs(totalDir) })
         });
 
         return tooltips;
@@ -68,6 +67,6 @@ internal class ANeverMoved : AMove, IRegisterable
             totalDir += s.ship.Get(Status.hermes) * sign;
         }
 
-        return new Icon((totalDir == 0 && preferRightWhenZero) ? NeverMovedRight.Sprite : ((totalDir > 0) ? NeverMovedRight.Sprite : NeverMovedLeft.Sprite), totalDir, Colors.textMain);
+        return new Icon((totalDir == 0 && preferRightWhenZero) ? NeverMovedRight.Sprite : (totalDir > 0 ? NeverMovedRight.Sprite : NeverMovedLeft.Sprite), Math.Abs(totalDir), Colors.textMain);
     }
 }

@@ -49,6 +49,7 @@ internal class OurBrokenNecks : Card, IRegisterable
                     statusAmount = 1,
                     targetPlayer = true
                 }.MakeDisableableCostAction(1).AsCardAction.SetDisabled(flipped),
+                new ADummyAction(),
                 new AAttack {
                     damage = GetDmg(s, 2)
                 }.MakeDisableableCostAction(1).AsCardAction.SetDisabled(!flipped)

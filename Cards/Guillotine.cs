@@ -46,8 +46,16 @@ internal class Guillotine : Card, IRegisterable
             },
             new ACardSelect
             {
-                browseAction = new ChooseCardInYourHandToPlayForFree(),
-                browseSource = CardBrowse.Source.Hand
+                browseAction = new ChooseCardToExhaust(),
+                browseSource = upgrade == Upgrade.B ? CardBrowse.Source.DrawOrDiscardPile : CardBrowse.Source.Hand,
+                includeTemporaryCards = true,
+                filterUUID = uuid
+            },
+            new AAddCard 
+            {
+                amount = 1,
+                card = new OurBrokenNecks { upgrade = upgrade },
+                destination = CardDestination.Hand
             }
         ];
 }

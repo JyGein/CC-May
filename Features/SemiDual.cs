@@ -132,12 +132,12 @@ internal class SemiDualCardRenderingHook : IKokoroApi.IV2.ICardRenderingApi.IHoo
 {
     public Matrix ModifyNonTextCardRenderMatrix(IModifyNonTextCardRenderMatrixArgs args)
     {
-        if (SemiDualManager.CardIsSemiDual(args.Card)) return Matrix.CreateScale(1.5f);
+        if (SemiDualManager.CardIsSemiDual(args.Card)) return Matrix.CreateScale(1.6f);
         return Matrix.Identity;
     }
     public Matrix ModifyCardActionRenderMatrix(IModifyCardActionRenderMatrixArgs args)
     {
-        if (SemiDualManager.CardIsSemiDual(args.Card)) return Matrix.CreateScale(1f / 1.5f);
+        if (SemiDualManager.CardIsSemiDual(args.Card)) return Matrix.CreateScale(1f / 1.6f);
         return Matrix.Identity;
     }
 }
