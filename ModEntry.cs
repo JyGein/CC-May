@@ -56,7 +56,12 @@ internal class ModEntry : SimpleMod
         typeof(Determination),
         typeof(DeepBreath),
         typeof(BendingLight),
-        typeof(LiquidMinutes)
+        typeof(LiquidMinutes),
+        typeof(DyingInYourGaze),
+        typeof(ShardofStrength),
+        typeof(Everywhere),
+        typeof(ASingleExistenceCard),
+        typeof(HappyTears)
     ];
     private static readonly List<Type> BaseRareCardTypes = [
     ];

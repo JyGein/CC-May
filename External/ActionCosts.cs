@@ -231,6 +231,11 @@ public partial interface IKokoroApi
                 IDictionary<IResource, int> ResourceAmountDisplayOverrides { get; set; }
 
                 /// <summary>
+                /// The way a disabled costed action is rendered and how it affects the rendering of subsequent actions on the same card.
+                /// </summary>
+                DisabledCostActionVisualPaymentBehavior DisabledVisualPaymentBehavior { get; set; }
+
+                /// <summary>
                 /// Sets <see cref="Cost"/>.
                 /// </summary>
                 /// <param name="value">The new value.</param>
@@ -259,9 +264,27 @@ public partial interface IKokoroApi
                 /// <returns>This object after the change.</returns>
                 ICostAction SetResourceAmountDisplayOverrides(IDictionary<IResource, int> value);
 
-                bool RendersAsNonConsumingWhenDisabled { get; set; }
+                /// <summary>
+                /// Sets <see cref="DisabledVisualPaymentBehavior"/>.
+                /// </summary>
+                /// <param name="value">The new value.</param>
+                /// <returns>This object after the change.</returns>
+                ICostAction SetDisabledVisualPaymentBehavior(DisabledCostActionVisualPaymentBehavior value);
+            }
 
-                ICostAction SetRendersAsNonConsumingWhenDisabled(bool value);
+            /// <summary>
+            /// Describes the way a disabled costed action is rendered and how it affects the rendering of subsequent actions on the same card.
+            /// </summary>
+            public enum DisabledCostActionVisualPaymentBehavior
+            {
+                /// <summary>The rendered cost takes into account your current resources, and does affect the rendering of subsequent actions. This is the default behavior.</summary>
+                Simulate,
+
+                /// <summary>The rendered cost ignores your current resources (as if you had none), and does not affect the rendering of subsequent actions.</summary>
+                Unpaid,
+
+                /// <summary>The rendered cost takes into account your current resources, but does not affect the rendering of subsequent actions.</summary>
+                Preview,
             }
 
             /// <summary>

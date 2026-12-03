@@ -82,7 +82,7 @@
       "name": "Chasing Dreams"
     },
     "determination": {
-      "name": "Determination"
+      "name": "Determined"
     },
     "deepBreath": {
       "name": "Deep Breath"
@@ -92,6 +92,21 @@
     },
     "liquidMinutes": {
       "name": "Liquid Minutes"
+    },
+    "dyingInYourGaze": {
+      "name": "Dying In Your Gaze"
+    },
+    "shardofStrength": {
+      "name": "Shard of Strength"
+    },
+    "everywhere": {
+      "name": "Everywhere"
+    },
+    "aSingleExistence": {
+      "name": "A Single Existence"
+    },
+    "happyTears": {
+      "name": "Happy Tears"
     }
   },
   "artifact": {
