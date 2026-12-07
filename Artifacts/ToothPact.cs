@@ -30,21 +30,11 @@ internal class ToothPact : Artifact, IRegisterable
     }
 
     public override List<Tooltip>? GetExtraTooltips()
-        => [];
+        => null;
 
     public override void OnReceiveArtifact(State state) => ++state.ship.baseEnergy;
 
     public override void OnRemoveArtifact(State state) => --state.ship.baseEnergy;
-
-    public override void OnTurnStart(State state, Combat combat)
-    {
-        combat.QueueImmediate(new AStatus()
-        {
-            status = ModEntry.Instance.KokoroApi.RedrawStatus.Status,
-            statusAmount = 1,
-            targetPlayer = true
-        });
-    }
 
     private bool prevent = false;
     public override void OnPlayerLoseHull(State state, Combat combat, int amount)

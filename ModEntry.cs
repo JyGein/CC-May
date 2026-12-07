@@ -90,6 +90,9 @@ internal class ModEntry : SimpleMod
         typeof(Candle)
     ];
     private static readonly List<Type> BaseBossArtifacts = [
+        typeof(ToothPact),
+        typeof(NarrowedVision),
+        typeof(Contacts)
     ];
     private static readonly IEnumerable<Type> BaseArtifactTypes =
         BaseCommonArtifacts

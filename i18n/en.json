@@ -165,7 +165,7 @@
     },
     "toothPact": {
       "name": "Tooth Pact",
-      "desc": "Gain 1 more <c=evergy>Energy</c> each turn. <c=redd>When you take hull damage take 1 more.</c>"
+      "desc": "Gain an extra <c=energy>ENERGY</c> each turn. <c=redd>When you take hull damage take 1 more.</c>"
     },
     "narrowedVision": {
       "name": "Narrowed Vision",
