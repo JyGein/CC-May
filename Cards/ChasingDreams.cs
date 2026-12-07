@@ -77,9 +77,8 @@ internal class ChasingDreams : Card, IRegisterable, IHasCustomCardTraits
                 }).AsCardAction,
                 DestinyApi.MakeEnchantGateAction(2).AsCardAction,
                 DestinyApi.MakeEnchantedAction(uuid, 1, new AAttack {
-                    damage = GetDmg(s, 2),
-                    shardcost = 1
-                }).AsCardAction,
+                    damage = GetDmg(s, 2)
+                }).AsCardAction.MakeDisableableCostAction(1, DisabledCostActionVisualPaymentBehavior.Simulate).AsCardAction
             ]
         };
 }

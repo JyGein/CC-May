@@ -1,5 +1,6 @@
 ﻿using HarmonyLib;
 using JyGein.May.Actions;
+using JyGein.May.Artifacts;
 using JyGein.May.Cards;
 using JyGein.May.External;
 using JyGein.May.Features;
@@ -64,10 +65,17 @@ internal class ModEntry : SimpleMod
         typeof(HappyTears)
     ];
     private static readonly List<Type> BaseRareCardTypes = [
+        typeof(HolyShard),
+        typeof(StealingYourTeeth),
+        typeof(QuantumFactory),
+        typeof(TrustCeremony),
+        typeof(Reimagine),
+        typeof(Abandoned)
     ];
     private static readonly List<Type> BaseSpecialCardTypes = [
         typeof(CrystalBall),
-        typeof(OurBrokenNecks)
+        typeof(OurBrokenNecks),
+        typeof(Cake)
     ];
     private static readonly IEnumerable<Type> BaseCardTypes =
         BaseCommonCardTypes
@@ -76,6 +84,10 @@ internal class ModEntry : SimpleMod
             .Concat(BaseSpecialCardTypes);
 
     private static readonly List<Type> BaseCommonArtifacts = [
+        typeof(ExtraVisions),
+        typeof(Masks),
+        typeof(Echoes),
+        typeof(Candle)
     ];
     private static readonly List<Type> BaseBossArtifacts = [
     ];
@@ -91,7 +103,11 @@ internal class ModEntry : SimpleMod
 
     private static readonly List<Type> BaseStatusManagerTypes = [
         typeof(ToBeReturnedManager),
-        typeof(ConstantGroundManager)
+        typeof(ConstantGroundManager),
+        typeof(StealingTeethManager),
+        typeof(QuantumFactoryManager),
+        typeof(BrittleChargeManager),
+        typeof(ReimagineManager)
     ];
 
     private static readonly List<Type> BaseCardTraitManagerTypes = [
@@ -167,6 +183,7 @@ internal class ModEntry : SimpleMod
             },
             DefaultCardArt = DefaultCardBackground.Sprite,
             BorderSprite = CommonCardBorder.Sprite,
+            ShineColorOverride = args => new Color(1, 1, 1, 0),
 
             Name = AnyLocalizations.Bind(["character", "name"]).Localize,
 

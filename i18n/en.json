@@ -14,6 +14,22 @@
     "constantGround": {
       "name": "Constant Ground",
       "desc": "At the end of the turn get {0} <c=status>TEMP SHIELD</c>."
+    },
+    "stealingTeeth": {
+      "name": "Stealing Teeth",
+      "desc": "When the opponent is hit, gain <c=boldPink>{0}</c> shard. <c=redd>Depletes by 1 at end of turn.</c>"
+    },
+    "quantumFactory": {
+      "name": "Quantum Factory",
+      "desc": "At start of turn launch {0} <c=midrow>geodes</c>."
+    },
+    "brittleCharge": {
+      "name": "Brittle Charge",
+      "description": "Your next {0} attacks will apply brittle."
+    },
+    "reimagine": {
+      "name": "Reimagine",
+      "desc": "At start of turn launch {0} <c=midrow>painted boulders</c>."
     }
   },
   "action": {
@@ -107,10 +123,58 @@
     },
     "happyTears": {
       "name": "Happy Tears"
+    },
+    "cake": {
+      "name": "Cake"
+    },
+    "holyShard": {
+      "name": "Holy Shard"
+    },
+    "stealingYourTeeth": {
+      "name": "Stealing Teeth"
+    },
+    "quantumFactory": {
+      "name": "Quantum Factory"
+    },
+    "trustCeremony": {
+      "name": "Trust Ceremony"
+    },
+    "reimagine": {
+      "name": "Reimagine"
+    },
+    "abandoned": {
+      "name": "Abandoned"
     }
   },
   "artifact": {
-
+    "extraVisions": {
+      "name": "Extra Visions",
+      "desc": "Every third time you play Crystal Ball gain 1 <c=status>EVADE</c>."
+    },
+    "masks": {
+      "name": "Masks",
+      "desc": "Every third turn gain 1 <c=status>FLUX</c>."
+    },
+    "echoes": {
+      "name": "Echoes",
+      "desc": "At the start of the first two turns of each combat gain 1 <c=status>OVERDRIVE</c>."
+    },
+    "candle": {
+      "name": "Candle",
+      "desc": "Gain 1 <c=status>REDRAW</c> at the start of each turn."
+    },
+    "toothPact": {
+      "name": "Tooth Pact",
+      "desc": "Gain 1 more <c=evergy>Energy</c> each turn. <c=redd>When you take hull damage take 1 more.</c>"
+    },
+    "narrowedVision": {
+      "name": "Narrowed Vision",
+      "desc": "Wehn you <c=status>redraw</c>, gain 1 <c=status>TEMP SHIELD</c>. <c=redd>Draw 2 less cards each turn.</c>"
+    },
+    "contacts": {
+      "name": "Contacts",
+      "desc": "Gain 1 <c=status>SHARD</c> at the start of each turn."
+    }
   },
   "midrow": {
     "paintedBoulder": {

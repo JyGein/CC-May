@@ -1,5 +1,6 @@
 ﻿using JyGein.May.Actions;
 using JyGein.May.External;
+using JyGein.May.Midrow;
 using Nanoray.PluginManager;
 using Nickel;
 using System;
@@ -8,10 +9,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static JyGein.May.External.IKokoroApi.IV2.IStatusLogicApi.IHook;
+using static JyGein.May.External.IKokoroApi.IV2.IStatusRenderingApi.IHook;
 
 namespace JyGein.May.Statuses;
 
-internal class ConstantGroundManager : IRegisterable, IKokoroApi.IV2.IStatusLogicApi.IHook
+internal class ConstantGroundManager : IRegisterable, IKokoroApi.IV2.IStatusLogicApi.IHook, IKokoroApi.IV2.IStatusRenderingApi.IHook
 {
     internal static ConstantGroundManager Instance = null!;
     internal static IStatusEntry ConstantGround = null!;
@@ -37,6 +39,7 @@ internal class ConstantGroundManager : IRegisterable, IKokoroApi.IV2.IStatusLogi
 
         IKokoroApi.IV2 Kokoro = ModEntry.Instance.KokoroApi;
         Kokoro.StatusLogic.RegisterHook(Instance);
+        Kokoro.StatusRendering.RegisterHook(Instance);
     }
 
     public bool HandleStatusTurnAutoStep(IHandleStatusTurnAutoStepArgs args)
