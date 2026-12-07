@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using JyGein.Elestrals.Cards.Special;
 using JyGein.May.Actions;
 using JyGein.May.Artifacts;
 using JyGein.May.Cards;
@@ -257,7 +258,7 @@ internal class ModEntry : SimpleMod
             Description = AnyLocalizations.Bind(["character", "description"]).Localize,
 
             BorderSprite = MayPanel.Sprite,
-            //ExeCardType = typeof(EquilynxExeCard)
+            ExeCardType = typeof(MayExe)
         });
 
         MoreDifficultiesApi = helper.ModRegistry.GetApi<IMoreDifficultiesApi>("TheJazMaster.MoreDifficulties", new SemanticVersion(1, 4, 4));

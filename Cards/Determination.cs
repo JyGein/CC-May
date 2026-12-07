@@ -59,7 +59,7 @@ internal class Determination : Card, IRegisterable
             status = Status.overdrive,
             statusAmount = upgrade == Upgrade.B ? 3 : 1,
             targetPlayer = true,
-            shardcost = upgrade == Upgrade.B ? 1 : null
+            shardcost = upgrade == Upgrade.B ? 2 : null
         });
 
         if (upgrade == Upgrade.A) actions.Add(new AStatus

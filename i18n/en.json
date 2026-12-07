@@ -144,6 +144,14 @@
     },
     "abandoned": {
       "name": "Abandoned"
+    },
+    "mayEXE": {
+      "name": "May.EXE",
+      "description": {
+        "None": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=EFC5E5>May</c> cards to your hand.",
+        "A": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=EFC5E5>May</c> cards to your hand.",
+        "B": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=EFC5E5>May</c> cards to your hand."
+      }
     }
   },
   "artifact": {
