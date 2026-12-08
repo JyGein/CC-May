@@ -187,7 +187,7 @@ internal class ModEntry : SimpleMod
             },
             DefaultCardArt = DefaultCardBackground.Sprite,
             BorderSprite = CommonCardBorder.Sprite,
-            ShineColorOverride = args => new Color(1, 1, 1, 0),
+            ShineColorOverride = args => new Color(0, 0, 0, 0),
 
             Name = AnyLocalizations.Bind(["character", "name"]).Localize,
 

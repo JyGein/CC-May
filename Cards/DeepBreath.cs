@@ -48,26 +48,26 @@ internal class DeepBreath : Card, IRegisterable
                 new AAddCardUpgraded {
                     shardcost = 2,
                     amount = 3,
-                    card = new Breath { upgrade = Upgrade.B },
+                    card = new Breath { upgrade = Upgrade.B, temporaryOverride = true },
                     destination = CardDestination.Deck,
                     upgrade = Upgrade.B
                 }
             ],
             Upgrade.A => [
                 new AAddCardUpgraded {
-                    card = new Breath { upgrade = Upgrade.A },
+                    card = new Breath { upgrade = Upgrade.A, temporaryOverride = true },
                     destination = CardDestination.Hand,
                     upgrade = Upgrade.A
                 }.MakeDisableableCostAction(1).AsCardAction.SetDisabled(flipped),
                 new AAddCardUpgraded {
-                    card = new Breath { upgrade = Upgrade.B },
+                    card = new Breath { upgrade = Upgrade.B, temporaryOverride = true },
                     destination = CardDestination.Hand,
                     upgrade = Upgrade.B
                 }.MakeDisableableCostAction(1).AsCardAction.SetDisabled(!flipped),
                 new AAddCard {
                     shardcost = 2,
                     amount = 2,
-                    card = new Breath { upgrade = Upgrade.None },
+                    card = new Breath { upgrade = Upgrade.None, temporaryOverride = true },
                     destination = CardDestination.Hand
                 }
             ],
@@ -75,13 +75,13 @@ internal class DeepBreath : Card, IRegisterable
                 new AAddCard {
                     shardcost = 1,
                     amount = 1,
-                    card = new Breath { upgrade = Upgrade.None },
+                    card = new Breath { upgrade = Upgrade.None, temporaryOverride = true },
                     destination = CardDestination.Hand
                 },
                 new AAddCard {
                     shardcost = 2,
                     amount = 2,
-                    card = new Breath { upgrade = Upgrade.None },
+                    card = new Breath { upgrade = Upgrade.None, temporaryOverride = true },
                     destination = CardDestination.Hand,
                     omitFromTooltips = true
                 }
