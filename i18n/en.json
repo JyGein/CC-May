@@ -17,7 +17,7 @@
     },
     "stealingTeeth": {
       "name": "Stealing Teeth",
-      "desc": "When the opponent is hit, gain <c=boldPink>{0}</c> shard. <c=redd>Depletes by 1 at end of turn.</c>"
+      "desc": "When the opponent is hit, gain <c=boldPink>{0}</c> shard. <c=downside>Depletes by 1 at end of turn.</c>"
     },
     "quantumFactory": {
       "name": "Quantum Factory",
@@ -147,7 +147,7 @@
     },
     "mayEXE": {
       "name": "May.EXE",
-      "description": {
+      "desc": {
         "None": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=EFC5E5>May</c> cards to your hand.",
         "A": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=EFC5E5>May</c> cards to your hand.",
         "B": "Add 1 of {{Count}} <c=cardtrait>discount, temp</c> <c=EFC5E5>May</c> cards to your hand."
@@ -156,31 +156,31 @@
   },
   "artifact": {
     "extraVisions": {
-      "name": "Extra Visions",
+      "name": "EXTRA VISIONS",
       "desc": "Every third time you play Crystal Ball gain 1 <c=status>EVADE</c>."
     },
     "masks": {
-      "name": "Masks",
+      "name": "MASKS",
       "desc": "Every third turn gain 1 <c=status>FLUX</c>."
     },
     "echoes": {
-      "name": "Echoes",
+      "name": "ECHOES",
       "desc": "At the start of the first two turns of each combat gain 1 <c=status>OVERDRIVE</c>."
     },
     "candle": {
-      "name": "Candle",
+      "name": "CANDLE",
       "desc": "Gain 1 <c=status>REDRAW</c> at the start of each turn."
     },
     "toothPact": {
-      "name": "Tooth Pact",
-      "desc": "Gain an extra <c=energy>ENERGY</c> each turn. <c=redd>When you take hull damage take 1 more.</c>"
+      "name": "TOOTH PACT",
+      "desc": "Gain an extra <c=energy>ENERGY</c> each turn. <c=downside>When you take hull damage take 1 more.</c>"
     },
     "narrowedVision": {
-      "name": "Narrowed Vision",
-      "desc": "Wehn you <c=status>redraw</c>, gain 1 <c=status>TEMP SHIELD</c>. <c=redd>Draw 2 less cards each turn.</c>"
+      "name": "NARROWED VISION",
+      "desc": "Wehn you <c=status>redraw</c>, gain 1 <c=status>TEMP SHIELD</c>. <c=downside>Draw 2 less cards each turn.</c>"
     },
     "contacts": {
-      "name": "Contacts",
+      "name": "CONTACTS",
       "desc": "Gain 1 <c=status>SHARD</c> at the start of each turn."
     }
   },

@@ -38,7 +38,8 @@ internal class Cake : Card, IRegisterable
             cost = upgrade == Upgrade.A ? 0 : 1,
             floppable = true,
             exhaust = upgrade != Upgrade.B,
-            singleUse = upgrade == Upgrade.B
+            singleUse = upgrade == Upgrade.B,
+            temporary = upgrade != Upgrade.B
         };
 
     public override List<CardAction> GetActions(State s, Combat c)

@@ -68,7 +68,7 @@ internal class StealingTeethManager : IRegisterable, IKokoroApi.IV2.IStatusLogic
     {
         if (args.Status != StealingTeeth.Status) return args.Tooltips;
         List<Tooltip> ttList = [.. args.Tooltips];
-        ttList.Add(new TTGlossary("status.shard"));
+        ttList.AddRange(StatusMeta.GetTooltips(Status.shard, args.Amount));
         return ttList;
     }
 }

@@ -30,7 +30,7 @@ internal class Candle : Artifact, IRegisterable
     }
 
     public override List<Tooltip>? GetExtraTooltips()
-        => [new TTGlossary($"status.{ModEntry.Instance.KokoroApi.RedrawStatus.Status}")];
+        => [.. StatusMeta.GetTooltips(ModEntry.Instance.KokoroApi.RedrawStatus.Status, 1)];
 
     public override void OnTurnStart(State state, Combat combat)
     {

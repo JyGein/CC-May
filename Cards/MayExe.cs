@@ -36,7 +36,7 @@ internal class MayExe : Card, IRegisterable
             artTint = ModEntry.Instance.MayDeck.Configuration.Definition.color.ToString(),
             cost = upgrade == Upgrade.A ? 0 : 1,
             exhaust = true,
-            description = ModEntry.Instance.Localizations.Localize(["card", "mayExe", "description", upgrade.ToString()], new { Count = GetChoiceCount() })
+            description = ModEntry.Instance.Localizations.Localize(["card", "mayEXE", "desc", upgrade.ToString()], new { Count = GetChoiceCount() })
         };
 
     public override List<CardAction> GetActions(State s, Combat c)

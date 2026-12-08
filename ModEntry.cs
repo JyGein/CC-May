@@ -33,7 +33,6 @@ internal class ModEntry : SimpleMod
     internal EddieSudoApi EddieSudoApi;
     internal IEquilynxApi EquilynxApi;
     internal IDestinyApi DestinyApi;
-    internal IMoreDifficultiesApi? MoreDifficultiesApi;
 
     //localization
     internal ILocalizationProvider<IReadOnlyList<string>> AnyLocalizations { get; }
@@ -76,7 +75,8 @@ internal class ModEntry : SimpleMod
     private static readonly List<Type> BaseSpecialCardTypes = [
         typeof(CrystalBall),
         typeof(OurBrokenNecks),
-        typeof(Cake)
+        typeof(Cake),
+        typeof(MayExe)
     ];
     private static readonly IEnumerable<Type> BaseCardTypes =
         BaseCommonCardTypes
@@ -261,18 +261,20 @@ internal class ModEntry : SimpleMod
             ExeCardType = typeof(MayExe)
         });
 
-        MoreDifficultiesApi = helper.ModRegistry.GetApi<IMoreDifficultiesApi>("TheJazMaster.MoreDifficulties", new SemanticVersion(1, 4, 4));
-        MoreDifficultiesApi?.RegisterAltStarters(
-            deck: MayDeck.Deck,
-            starterDeck: new StarterDeck
-            {
-                cards = [
-                    new CrystalBall(),
+        helper.ModRegistry.AwaitApi<IMoreDifficultiesApi>("TheJazMaster.MoreDifficulties", new SemanticVersion(1, 4, 4), MoreDifficultiesApi =>
+        {
+            MoreDifficultiesApi.RegisterAltStarters(
+                deck: MayDeck.Deck,
+                starterDeck: new StarterDeck
+                {
+                    cards = [
+                        new CrystalBall(),
                     new Belief(),
                     new CloakofStone()
-                ]
-            }
-        );
+                    ]
+                }
+            );
+        });
     }
     
     public static ISpriteEntry RegisterSprite(IPluginPackage<IModManifest> package, string dir)

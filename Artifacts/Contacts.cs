@@ -30,7 +30,7 @@ internal class Contacts : Artifact, IRegisterable
     }
 
     public override List<Tooltip>? GetExtraTooltips()
-        => [new TTGlossary("status.shard", [1])];
+        => [.. StatusMeta.GetTooltips(Status.shard, 1)];
 
     public override void OnTurnStart(State state, Combat combat)
     {

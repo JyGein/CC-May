@@ -35,7 +35,7 @@ internal class NarrowedVision : Artifact, IRegisterable
     }
 
     public override List<Tooltip>? GetExtraTooltips()
-        => [new TTGlossary($"status.{ModEntry.Instance.KokoroApi.RedrawStatus.Status}"), new TTGlossary("status.tempShield", [1])];
+        => [.. StatusMeta.GetTooltips(ModEntry.Instance.KokoroApi.RedrawStatus.Status, 1), .. StatusMeta.GetTooltips(Status.tempShield, 1)];
 
     public override void OnReceiveArtifact(State state) => state.ship.baseDraw -= 2;
 

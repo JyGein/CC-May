@@ -30,7 +30,7 @@ internal class ExtraVisions : Artifact, IRegisterable
     }
 
     public override List<Tooltip>? GetExtraTooltips()
-        => [new TTCard() { card = new CrystalBall() }, new TTGlossary("status.evade")];
+        => [new TTCard() { card = new CrystalBall() }, .. StatusMeta.GetTooltips(Status.evade, 1)];
 
     public override void OnPlayerPlayCard(int energyCost, Deck deck, Card card, State state, Combat combat, int handPosition, int handCount)
     {

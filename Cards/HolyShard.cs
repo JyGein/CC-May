@@ -55,7 +55,8 @@ internal class HolyShard : Card, IRegisterable
                     amount = 1,
                     card = new Cake { upgrade = Upgrade.B },
                     destination = CardDestination.Discard,
-                    upgrade = Upgrade.B
+                    upgrade = Upgrade.B,
+                    omitFromTooltips = true
                 }
             ],
             _ => [
@@ -69,7 +70,8 @@ internal class HolyShard : Card, IRegisterable
                     shardcost = 1,
                     amount = 1,
                     card = new Cake { upgrade = Upgrade.None },
-                    destination = upgrade == Upgrade.A ? CardDestination.Deck : CardDestination.Discard
+                    destination = upgrade == Upgrade.A ? CardDestination.Deck : CardDestination.Discard,
+                    omitFromTooltips = true
                 }
             ]
         };

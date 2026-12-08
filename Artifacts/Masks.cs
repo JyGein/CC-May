@@ -30,7 +30,7 @@ internal class Masks : Artifact, IRegisterable
     }
 
     public override List<Tooltip>? GetExtraTooltips()
-        => [new TTGlossary("status.libra", [ 1 ])];
+        => [.. StatusMeta.GetTooltips(Status.libra, 1)];
 
     public override void OnTurnStart(State state, Combat combat)
     {

@@ -9,12 +9,7 @@
   "Dependencies": [
     {
       "UniqueName": "Shockah.Kokoro",
-      "Version": "1.12.1"
-    },
-    {
-      "UniqueName": "TheJazMaster.MoreDifficulties",
-      "Version": "1.4.4",
-      "IsRequired": false
+      "Version": "2.17.0"
     },
     {
       "UniqueName": "TheJazMaster.Eddie",

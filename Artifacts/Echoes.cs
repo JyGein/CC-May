@@ -30,7 +30,7 @@ internal class Echoes : Artifact, IRegisterable
     }
 
     public override List<Tooltip>? GetExtraTooltips()
-        => [new TTGlossary("status.overdrive", [ 1 ])];
+        => [.. StatusMeta.GetTooltips(Status.overdrive, 1)];
 
     public override void OnTurnStart(State state, Combat combat)
     {
