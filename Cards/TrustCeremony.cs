@@ -54,7 +54,7 @@ internal class TrustCeremony : Card, IRegisterable
                 status = upgrade == Upgrade.B ? BrittleChargeManager.BrittleCharge.Status : ModEntry.Instance.EquilynxApi.WeakenCharge.Status,
                 statusAmount = 1,
                 targetPlayer = true,
-                shardcost = upgrade == Upgrade.B ? 5 : 4
+                shardcost = upgrade == Upgrade.B ? 4 : 3
             },
             new AStatus
             {

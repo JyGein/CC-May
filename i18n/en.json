@@ -25,7 +25,7 @@
     },
     "brittleCharge": {
       "name": "Brittle Charge",
-      "description": "Your next {0} attacks will apply brittle."
+      "desc": "Your next {0} attacks will apply brittle."
     },
     "reimagine": {
       "name": "Reimagine",
@@ -177,7 +177,7 @@
     },
     "narrowedVision": {
       "name": "NARROWED VISION",
-      "desc": "Wehn you <c=status>redraw</c>, gain 1 <c=status>TEMP SHIELD</c>. <c=downside>Draw 2 less cards each turn.</c>"
+      "desc": "When you <c=status>redraw</c>, gain 1 <c=status>TEMP SHIELD</c>. <c=downside>Draw 1 less card each turn.</c>"
     },
     "contacts": {
       "name": "CONTACTS",

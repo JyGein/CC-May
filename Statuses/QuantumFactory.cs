@@ -45,11 +45,12 @@ internal class QuantumFactoryManager : IRegisterable, IKokoroApi.IV2.IStatusLogi
     public bool HandleStatusTurnAutoStep(IHandleStatusTurnAutoStepArgs args)
     {
         if (args.Status != QuantumFactory.Status || args.Timing != IKokoroApi.IV2.IStatusLogicApi.StatusTurnTriggerTiming.TurnStart) return false;
-        args.Combat.Queue(new ASpawn
-        {
-            thing = new Geode(),
-            statusPulse = QuantumFactory.Status
-        });
+        for(int i = 0; i < args.Amount; i++) 
+            args.Combat.Queue(new ASpawn 
+            {
+                thing = new Geode(),
+                statusPulse = QuantumFactory.Status
+            });
         return true;
     }
 

@@ -45,11 +45,12 @@ internal class ReimagineManager : IRegisterable, IKokoroApi.IV2.IStatusLogicApi.
     public bool HandleStatusTurnAutoStep(IHandleStatusTurnAutoStepArgs args)
     {
         if (args.Status != Reimagine.Status || args.Timing != IKokoroApi.IV2.IStatusLogicApi.StatusTurnTriggerTiming.TurnStart) return false;
-        args.Combat.Queue(new ASpawn
-        {
-            thing = new PaintedBoulder(),
-            statusPulse = Reimagine.Status
-        });
+        for (int i = 0; i < args.Amount; i++)
+            args.Combat.Queue(new ASpawn
+            {
+                thing = new PaintedBoulder(),
+                statusPulse = Reimagine.Status
+            });
         return true;
     }
 

@@ -69,7 +69,7 @@ internal class CrystalBall : Card, IRegisterable
                 new AStatus {
                     targetPlayer = true,
                     status = Status.shard,
-                    statusAmount = 2
+                    statusAmount = 1
                 },
                 new AStatus {
                     targetPlayer = true,
@@ -94,10 +94,8 @@ internal class CrystalBall : Card, IRegisterable
                     status = Status.shard,
                     statusAmount = 1
                 },
-                new AStatus {
-                    targetPlayer = true,
-                    status = Status.tempShield,
-                    statusAmount = 1
+                new ADummyAction {
+
                 },
                 new ADummyAction {
 

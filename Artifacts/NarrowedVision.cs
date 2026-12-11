@@ -37,9 +37,9 @@ internal class NarrowedVision : Artifact, IRegisterable
     public override List<Tooltip>? GetExtraTooltips()
         => [.. StatusMeta.GetTooltips(ModEntry.Instance.KokoroApi.RedrawStatus.Status, 1), .. StatusMeta.GetTooltips(Status.tempShield, 1)];
 
-    public override void OnReceiveArtifact(State state) => state.ship.baseDraw -= 2;
+    public override void OnReceiveArtifact(State state) => state.ship.baseDraw -= 1;
 
-    public override void OnRemoveArtifact(State state) => state.ship.baseDraw += 2;
+    public override void OnRemoveArtifact(State state) => state.ship.baseDraw += 1;
 }
 
 internal class NarrowedVisionManager : IKokoroApi.IV2.IRedrawStatusApi.IHook
